@@ -1,0 +1,314 @@
+@startuml JTAclasses_simple
+!pragma layout smetana
+
+title JTA 6 – Diagramme de classes
+
+skinparam classAttributeIconSize 0
+hide empty members
+
+' ---------- Classes mères et interface (en haut) ----------
+interface Combattant {
+  + getNom() : String
+  + getAttaque() : int
+  + getDefense() : int
+  + subirDegats(degats : int) : void
+  + estVivant() : boolean
+}
+
+abstract class Objet {
+  # nom : String
+  + Objet(nom : String)
+  + getNom() : String
+  + {abstract} getPrix() : int
+  + toString() : String
+}
+
+abstract class Ennemi {
+  + {static} BONUS_VIE_POURCENT : int = 20
+  + {static} BONUS_ATTAQUE : int = 3
+  + {static} BONUS_DEFENSE : int = 2
+  + {static} BONUS_XP : int = 10
+  + {static} SOINS_MAX : int = 3
+  + {static} SOIN_POURCENT : int = 30
+  + {static} SEUIL_SOIN_POURCENT : int = 30
+  # nom : String
+  # vie : int
+  # vieMax : int
+  # attaque : int
+  # defense : int
+  # xpDonnee : int
+  # argentDonne : int
+  # niveau : int
+  # nbSoins : int
+  + Ennemi(nom : String, vie : int, attaque : int, defense : int, xpDonnee : int, argentDonne : int)
+  # appliquerNiveau(niveau : int) : void
+  + doitSeSoigner() : boolean
+  + seSoigner() : int
+  + getNom() : String
+  + getAttaque() : int
+  + getDefense() : int
+  + subirDegats(degats : int) : void
+  + estVivant() : boolean
+  + getVie() : int
+  + getVieMax() : int
+  + getNiveau() : int
+  + getNbSoins() : int
+  + getXpDonnee() : int
+  + getArgentDonne() : int
+  + toString() : String
+}
+
+class Thread
+
+' ---------- Classes principales ----------
+class MainJTA {
+  - {static} clavier : Scanner
+  - {static} joueur : Joueur
+  - {static} boutique : Boutique
+  - {static} ville : Ville
+  - {static} PRIX_HOPITAL : int = 150
+  + {static} main(args : String[]) : void
+  + {static} lireEntier(sc : Scanner) : int
+  - {static} afficherAccueil() : void
+  - {static} nomsDesPersonnages() : String
+  - {static} afficherEtat() : void
+  - {static} afficherMenu() : void
+  - {static} menuBoutique() : void
+  - {static} acheter() : void
+  - {static} vendre() : void
+  - {static} seDeplacer() : void
+  - {static} recupererButin(lieu : Lieu) : void
+  - {static} seSoigner() : void
+  - {static} allerHopital() : void
+  - {static} menuEquipement() : void
+  - {static} afficherInventaire() : void
+  - {static} menuMultijoueur() : void
+  - {static} heberger() : void
+  - {static} rejoindre() : void
+  - {static} attendre(millisecondes : int) : void
+}
+
+class Joueur {
+  + {static} ARGENT_DEPART_PAR_PERSO : int = 250
+  - personnages : Personnage[]
+  - indexActif : int
+  - inventaire : Inventaire
+  + Joueur()
+  + changerPersonnage() : boolean
+  + verifierActifVivant() : void
+  + getPersonnageMort() : Personnage
+  + getNiveauMax() : int
+  + getActif() : Personnage
+  + getPersonnages() : Personnage[]
+  + getInventaire() : Inventaire
+  + aPerdu() : boolean
+}
+
+class Personnage {
+  - {static} ATTAQUE_BASE : int = 12
+  - {static} DEFENSE_BASE : int = 4
+  - nom : String
+  - vie : int
+  - vieMax : int
+  - xp : int
+  - niveau : int
+  - arme : Arme
+  - gilet : Gilet
+  + Personnage(nom : String, vieMax : int)
+  + equiper(objet : Objet) : Objet
+  + soigner(medicament : Medicament) : void
+  + ranimer(nouvelleVie : int) : void
+  + gagnerXp(points : int) : void
+  + getNom() : String
+  + getAttaque() : int
+  + getDefense() : int
+  + subirDegats(degats : int) : void
+  + estVivant() : boolean
+  + getVie() : int
+  + getVieMax() : int
+  + getXp() : int
+  + getNiveau() : int
+  + getArme() : Arme
+  + getGilet() : Gilet
+  + toString() : String
+}
+
+class Inventaire {
+  - dollars : int
+  - objets : ArrayList<Objet>
+  + Inventaire(dollarsDepart : int)
+  + ajouter(objet : Objet) : void
+  + retirer(objet : Objet) : boolean
+  + ajouterDollars(montant : int) : void
+  + payer(montant : int) : boolean
+  + getVoiture() : Voiture
+  + getDollars() : int
+  + getObjets() : ArrayList<Objet>
+}
+
+class Boutique {
+  - catalogue : ArrayList<Objet>
+  + Boutique()
+  + acheter(joueur : Joueur, objet : Objet) : boolean
+  + vendre(joueur : Joueur, objet : ObjetCollection) : boolean
+  + getCatalogue() : ArrayList<Objet>
+}
+
+class Combat {
+  - joueur : Joueur
+  - ennemi : Ennemi
+  - clavier : Scanner
+  - hasard : Random
+  + Combat(joueur : Joueur, ennemi : Ennemi, clavier : Scanner)
+  + {static} calculerDegats(att : int, def : int) : int
+  + lancer() : boolean
+  - afficherSituation() : void
+  - tirer() : boolean
+  - seSoigner() : boolean
+  - tourEnnemi() : void
+  - attaqueEnnemi() : void
+  - donnerRecompenses() : void
+  - objetAuHasard() : Objet
+}
+
+class Ville {
+  - hasard : Random
+  - nomsLieux : String[]
+  + Ville()
+  + genererLieu(niveau : int) : Lieu
+  - ennemiAuHasard(niveau : int) : Ennemi
+  - objetAuHasard() : Objet
+}
+
+class Lieu {
+  - nom : String
+  - ennemis : ArrayList<Ennemi>
+  - cache : ArrayList<Objet>
+  - voiture : Voiture
+  + Lieu(nom : String)
+  + ajouterEnnemi(ennemi : Ennemi) : void
+  + ajouterObjetCache(objet : Objet) : void
+  + setVoiture(voiture : Voiture) : void
+  + getNom() : String
+  + getEnnemis() : ArrayList<Ennemi>
+  + getCache() : ArrayList<Objet>
+  + getVoiture() : Voiture
+}
+
+class Serveur {
+  + {static} PORT : int = 5000
+  - serveurSocket : ServerSocket
+  - sockets : Socket[]
+  - entrees : BufferedReader[]
+  - sorties : PrintWriter[]
+  - noms : String[]
+  - attaques : int[]
+  - defenses : int[]
+  - vies : int[]
+  + Serveur()
+  + run() : void
+  - accueillirJoueur(i : int) : void
+  - jouerLesTours() : void
+  - etat() : String
+  - envoyerATous(message : String) : void
+  - fermerTout() : void
+}
+
+class Client {
+  - joueur : Joueur
+  - clavier : Scanner
+  + Client(joueur : Joueur, clavier : Scanner)
+  + connecter(hote : String, port : int) : void
+  - lireMessages(entree : BufferedReader, sortie : PrintWriter) : void
+  - fermer(socket : Socket) : void
+}
+
+' ---------- Classes filles (en bas) ----------
+class Arme {
+  - degats : int
+  + Arme(nom : String, degats : int)
+  + getDegats() : int
+  + getPrix() : int
+  + toString() : String
+}
+
+class Gilet {
+  - protection : int
+  + Gilet(nom : String, protection : int)
+  + getProtection() : int
+  + getPrix() : int
+  + toString() : String
+}
+
+class Voiture {
+  - vitesse : int
+  + Voiture(nom : String, vitesse : int)
+  + getVitesse() : int
+  + getPrix() : int
+  + toString() : String
+}
+
+class ObjetCollection {
+  - valeur : int
+  + ObjetCollection(nom : String, valeur : int)
+  + getValeur() : int
+  + getPrix() : int
+  + toString() : String
+}
+
+class Medicament {
+  - soin : int
+  + Medicament(nom : String, soin : int)
+  + getSoin() : int
+  + getPrix() : int
+  + toString() : String
+}
+
+class GangRival {
+  + GangRival(niveau : int)
+}
+
+class Policier {
+  + Policier(niveau : int)
+}
+
+class AnimalSauvage {
+  + AnimalSauvage(niveau : int)
+}
+
+' ---------- Héritage ----------
+Objet <|-- Arme
+Objet <|-- Gilet
+Objet <|-- Voiture
+Objet <|-- ObjetCollection
+Objet <|-- Medicament
+
+Ennemi <|-- GangRival
+Ennemi <|-- Policier
+Ennemi <|-- AnimalSauvage
+
+Thread <|-- Serveur
+
+' ---------- Implémentation de l'interface ----------
+Combattant <|.. Personnage
+Combattant <|.. Ennemi
+
+' ---------- Associations (une flèche par attribut qui pointe vers une classe du projet) ----------
+MainJTA --> "1" Joueur
+MainJTA --> "1" Boutique
+MainJTA --> "1" Ville
+Joueur --> "2" Personnage
+Joueur --> "1" Inventaire
+Personnage --> "0..1" Arme
+Personnage --> "0..1" Gilet
+Inventaire --> "*" Objet
+Boutique --> "*" Objet
+Lieu --> "*" Ennemi
+Lieu --> "*" Objet
+Lieu --> "0..1" Voiture
+Combat --> "1" Joueur
+Combat --> "1" Ennemi
+Client --> "1" Joueur
+Client --> Serveur : socket
+
+@enduml
