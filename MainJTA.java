@@ -38,6 +38,9 @@ public class MainJTA {
                 case 7:
                     afficherInventaire();
                     break;
+                case 8:
+                    menuMultijoueur();
+                    break;
                 case 0:
                     continuer = false;
                     break;
@@ -94,6 +97,7 @@ public class MainJTA {
         System.out.println("5. Se soigner");
         System.out.println("6. Aller à l'hôpital (ranimer un personnage)");
         System.out.println("7. Voir l'inventaire");
+        System.out.println("8. Mode multijoueur (duel en réseau)");
         System.out.println("0. Quitter");
         System.out.print("Votre choix : ");
     }
@@ -298,6 +302,40 @@ public class MainJTA {
         if (ancien != null) {
             joueur.getInventaire().ajouter(ancien);
             System.out.println(ancien.getNom() + " retourne dans l'inventaire.");
+        }
+    }
+
+    private static void menuMultijoueur() {
+        joueur.verifierActifVivant();
+        if (!joueur.getActif().estVivant()) {
+            System.out.println("Aucun personnage en état de se battre.");
+            return;
+        }
+
+        System.out.println("\n--- Mode multijoueur ---");
+        System.out.println("1. Héberger une partie");
+        System.out.println("2. Rejoindre une partie");
+        System.out.println("0. Retour");
+        System.out.print("Votre choix : ");
+        int choix = lireEntier(clavier);
+
+        Client client = new Client(joueur, clavier);
+        if (choix == 1) {
+            Serveur serveur = new Serveur();
+            serveur.start();
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+            }
+            System.out.println("Partie hébergée sur le port " + Serveur.PORT + ". Donnez votre adresse IP à votre adversaire.");
+            client.connecter("localhost", Serveur.PORT);
+        } else if (choix == 2) {
+            System.out.print("Adresse IP de l'hôte : ");
+            String hote = clavier.hasNextLine() ? clavier.nextLine().trim() : "";
+            if (hote.isEmpty()) {
+                hote = "localhost";
+            }
+            client.connecter(hote, Serveur.PORT);
         }
     }
 
