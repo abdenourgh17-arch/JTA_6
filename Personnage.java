@@ -1,6 +1,4 @@
-// Un personnage jouable (Brandon ou Maria)
 public class Personnage implements Combattant {
-    // Stats de base, sans arme ni gilet
     private static final int ATTAQUE_BASE = 12;
     private static final int DEFENSE_BASE = 4;
 
@@ -9,8 +7,8 @@ public class Personnage implements Combattant {
     private int vieMax;
     private int xp;
     private int niveau;
-    private Arme arme;   // null si le personnage n'a pas d'arme
-    private Gilet gilet; // null si le personnage n'a pas de gilet
+    private Arme arme;
+    private Gilet gilet;
 
     public Personnage(String nom, int vieMax) {
         this.nom = nom;
@@ -22,8 +20,6 @@ public class Personnage implements Combattant {
         this.gilet = null;
     }
 
-    // Équipe une arme ou un gilet.
-    // On renvoie l'ancien équipement pour pouvoir le remettre dans l'inventaire (sinon il serait perdu).
     public Objet equiper(Objet objet) {
         Objet ancien = null;
         if (objet instanceof Arme) {
@@ -40,7 +36,6 @@ public class Personnage implements Combattant {
         return ancien;
     }
 
-    // La vie ne doit jamais dépasser la vie max
     public void soigner(Medicament medicament) {
         vie = vie + medicament.getSoin();
         if (vie > vieMax) {
@@ -48,19 +43,16 @@ public class Personnage implements Combattant {
         }
     }
 
-    // Utilisé par l'hôpital : le personnage revient avec la vie donnée (sans dépasser vieMax)
     public void ranimer(int nouvelleVie) {
         vie = nouvelleVie;
         if (vie > vieMax) {
             vie = vieMax;
         }
         if (vie < 1) {
-            vie = 1; // sinon il serait toujours mort
+            vie = 1;
         }
     }
 
-    // Un niveau de plus tous les 100 xp.
-    // A chaque niveau, la vie max augmente et le personnage est soigné (récompense).
     public void gagnerXp(int points) {
         xp = xp + points;
         while (xp >= niveau * 100) {
@@ -75,7 +67,6 @@ public class Personnage implements Combattant {
         return nom;
     }
 
-    // Attaque = base + bonus de niveau (+2 par niveau) + dégâts de l'arme
     public int getAttaque() {
         int attaque = ATTAQUE_BASE + (niveau - 1) * 2;
         if (arme != null) {
@@ -84,7 +75,6 @@ public class Personnage implements Combattant {
         return attaque;
     }
 
-    // Défense = base + bonus de niveau (+1 par niveau) + protection du gilet
     public int getDefense() {
         int defense = DEFENSE_BASE + (niveau - 1);
         if (gilet != null) {
@@ -93,7 +83,6 @@ public class Personnage implements Combattant {
         return defense;
     }
 
-    // La vie ne descend jamais en dessous de 0
     public void subirDegats(int degats) {
         vie = vie - degats;
         if (vie < 0) {

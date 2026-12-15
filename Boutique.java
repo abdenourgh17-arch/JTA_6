@@ -1,7 +1,5 @@
 import java.util.ArrayList;
 
-// La boutique vend des armes, des gilets, des médicaments et des voitures.
-// Elle rachète aussi les objets de collection.
 public class Boutique {
     private ArrayList<Objet> catalogue;
 
@@ -17,7 +15,6 @@ public class Boutique {
         catalogue.add(new Voiture("Voiture de sport", 20));
     }
 
-    // L'achat échoue si l'objet n'est pas vendu ici ou si le joueur n'a pas assez d'argent
     public boolean acheter(Joueur joueur, Objet objet) {
         if (!catalogue.contains(objet)) {
             return false;
@@ -29,7 +26,6 @@ public class Boutique {
         return true;
     }
 
-    // On ne peut vendre que des objets de collection qu'on possède vraiment
     public boolean vendre(Joueur joueur, ObjetCollection objet) {
         if (!joueur.getInventaire().retirer(objet)) {
             return false;

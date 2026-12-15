@@ -1,6 +1,5 @@
 import java.util.ArrayList;
 
-// Inventaire partagé par Brandon et Maria : l'argent et les objets
 public class Inventaire {
     private int dollars;
     private ArrayList<Objet> objets;
@@ -14,7 +13,6 @@ public class Inventaire {
         objets.add(objet);
     }
 
-    // Renvoie false si l'objet n'était pas dans l'inventaire
     public boolean retirer(Objet objet) {
         return objets.remove(objet);
     }
@@ -23,7 +21,6 @@ public class Inventaire {
         dollars = dollars + montant;
     }
 
-    // On ne paie que si on a assez d'argent
     public boolean payer(int montant) {
         if (montant > dollars) {
             return false;
@@ -32,7 +29,6 @@ public class Inventaire {
         return true;
     }
 
-    // Cherche une voiture dans l'inventaire (null s'il n'y en a pas)
     public Voiture getVoiture() {
         for (int i = 0; i < objets.size(); i++) {
             if (objets.get(i) instanceof Voiture) {

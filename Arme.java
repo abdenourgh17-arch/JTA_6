@@ -1,4 +1,3 @@
-// Une arme augmente l'attaque du personnage qui la porte
 public class Arme extends Objet {
     private int degats;
 

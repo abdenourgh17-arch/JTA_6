@@ -1,4 +1,3 @@
-// Objet de collection : inutile en combat, mais on peut le revendre à la boutique
 public class ObjetCollection extends Objet {
     private int valeur;
 

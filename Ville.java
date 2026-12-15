@@ -1,6 +1,5 @@
 import java.util.Random;
 
-// La ville de Slice City : elle fabrique des lieux au hasard
 public class Ville {
     private Random hasard;
     private String[] nomsLieux = {"le port", "le centre-ville", "les docks", "la plage", "le quartier chinois", "la zone industrielle"};
@@ -9,8 +8,6 @@ public class Ville {
         hasard = new Random();
     }
 
-    // 1 à 3 ennemis, 0 à 2 objets dans la cache, et une voiture 1 fois sur 3.
-    // Les ennemis ont le niveau donné : plus les personnages progressent, plus la ville est dangereuse.
     public Lieu genererLieu(int niveau) {
         Lieu lieu = new Lieu(nomsLieux[hasard.nextInt(nomsLieux.length)]);
 
